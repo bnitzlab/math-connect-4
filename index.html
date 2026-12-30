@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dynamic Radix</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Dynamic Radix</h1>
+      <button id="reset">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>
+        Reset
+      </button>
+    </header>
+
+    <div id="board" class="frame">
+      <div class="grooves"></div>
+      <div id="slots"></div>
+      <i class="screw"></i><i class="screw"></i><i class="screw"></i><i class="screw"></i>
+      <div id="field">
+        <div id="pieces"></div>
+        <div id="bars"></div>
+        <div id="cells" role="group" aria-label="10 by 10 board" aria-describedby="hint"></div>
+      </div>
+    </div>
+
+    <aside>
+      <section class="reserve">
+        <div class="frame" id="tray" aria-hidden="true"></div>
+        <div class="inventory">Spare pedine <strong id="count" aria-live="polite">100</strong></div>
+      </section>
+      <section>
+        <div class="modes" role="group" aria-label="Board tool">
+          <button id="drop" aria-pressed="true"><i class="disc"></i>Pedine</button>
+          <button id="draw" aria-pressed="false"><i class="sample"></i>Fermi</button>
+        </div>
+        <p id="hint">Tap a column to drop a piece.<br>Tap a piece to return it.</p>
+      </section>
+      <div class="tilts">
+        <button id="left">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h9a8 8 0 0 1 8 8v1M9 4l-6 6 6 6"/></svg>
+          Tilt left
+        </button>
+        <button id="right">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 10h-9a8 8 0 0 0-8 8v1M15 4l6 6-6 6"/></svg>
+          Tilt right
+        </button>
+      </div>
+    </aside>
+  </main>
+</body>
+</html>
