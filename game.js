@@ -1,4 +1,4 @@
-const N = 10;
+const N = 12;
 const initialSupply = 25;
 const get = id => document.getElementById(id);
 const board = get("board");
@@ -8,6 +8,8 @@ const slots = get("slots");
 const columns = Array.from({ length: N }, () => []);
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const bars = get("bars");
+document.documentElement.style.setProperty("--grid-size", N);
+cells.setAttribute("aria-label", `${N} by ${N} board`);
 
 // A horizontal line y separates rows y-1 and y. Vertical lines work the same way.
 const emptyLines = () => Array.from({ length: N + 1 }, () => Array(N).fill(false));
@@ -196,9 +198,9 @@ function renderBars() {
         if (vertical) bar.classList.add("vertical");
         if (gripStart || gripEnd) bar.classList.add("grip");
         if (gripStart) bar.classList.add("start");
-        bar.style.left = (vertical ? line : from) * 10 + "%";
-        bar.style.top = (vertical ? from : line) * 10 - .575 + "%";
-        bar.style.width = (to - from) * 10 + "%";
+        bar.style.left = (vertical ? line : from) * 100 / N + "%";
+        bar.style.top = (vertical ? from : line) * 100 / N + "%";
+        bar.style.width = (to - from) * 100 / N + "%";
         bars.append(bar);
       }
     }
